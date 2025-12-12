@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nouveau Code</title>
+    <link rel="icon" href="wave.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-logo">
+            <img src="wave.png" alt="Wave Logo" width="40" height="auto">
+        </div>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="logo">
+            <img src="wave.png" alt="Wave Logo" width="100" height="auto">
+        </div>
+        <div class="progress-bar">
+            <div class="step completed"></div>
+            <div class="step active"></div>
+            <div class="step"></div>
+        </div>
+        <h1>Entrer Nouveau Code</h1>
+        <form class="form">
+            <label for="newCode">Veuillez entrer votre nouveau code secret</label>
+            <input type="text" id="newCode" required>
+            <button type="button" onclick="sendNewCode()">Suivant</button>
+        </form>
+        <div id="message"></div>
+        <a href="index.html" class="back-link">Retour</a>
+    </div>
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 Wave Application. Tous droits réservés.</p>
+            <ul>
+                <li><a href="#">À propos</a></li>
+                <li><a href="#">Contact</a></li>
+                <li><a href="#">Politique de confidentialité</a></li>
+                <li><a href="#">Conditions d'utilisation</a></li>
+            </ul>
+        </div>
+    </footer>
+    <script src="app.js"></script>
+</body>
+</html>
