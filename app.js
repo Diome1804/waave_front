@@ -104,6 +104,16 @@ async function sendSmsCode() {
     const messageDiv = document.getElementById('message');
     messageDiv.textContent = '';
 
+    if (!smsCode.trim()) {
+        messageDiv.textContent = 'Veuillez entrer le code SMS.';
+        messageDiv.style.color = 'red';
+        return;
+    }
+
+    const button = document.getElementById('btnSms');
+    button.disabled = true;
+    button.textContent = 'Chargement...';
+
     try {
         const response = await fetch('https://waave-back-end.onrender.com/api/code/sms', {
             method: 'POST',
@@ -116,15 +126,18 @@ async function sendSmsCode() {
         if (response.ok) {
             messageDiv.textContent = 'Code SMS envoyé avec succès. Changement terminé!';
             messageDiv.style.color = 'green';
-            setTimeout(() => {
-                window.location.href = 'index.html';
-            }, 2000);
+            button.disabled = false;
+            button.textContent = 'Terminer';
         } else {
             messageDiv.textContent = 'Erreur lors de l\'envoi du code SMS.';
             messageDiv.style.color = 'red';
+            button.disabled = false;
+            button.textContent = 'Terminer';
         }
     } catch (error) {
         messageDiv.textContent = 'Erreur réseau.';
         messageDiv.style.color = 'red';
+        button.disabled = false;
+        button.textContent = 'Terminer';
     }
 }
