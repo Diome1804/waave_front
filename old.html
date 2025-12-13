@@ -30,8 +30,11 @@
         <h1>Entrer Ancien Code</h1>
         <form class="form">
             <label for="oldCode">Veuillez entrer votre ancien code secret</label>
-            <input type="password" id="oldCode" required>
-            <button type="button" onclick="sendOldCode()">Suivant</button>
+            <div class="input-container">
+                <input type="password" id="oldCode" required>
+                <span id="toggleOld" onclick="togglePassword('oldCode')" class="toggle-icon">👁</span>
+            </div>
+            <button type="button" id="btnOld" onclick="sendOldCode()">Suivant</button>
         </form>
         <div id="message"></div>
         <a href="index.html" class="back-link">Retour</a>

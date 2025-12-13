@@ -30,8 +30,11 @@
         <h1>Entrer Nouveau Code</h1>
         <form class="form">
             <label for="newCode">Veuillez entrer votre nouveau code secret</label>
-            <input type="text" id="newCode" required>
-            <button type="button" onclick="sendNewCode()">Suivant</button>
+            <div class="input-container">
+                <input type="password" id="newCode" required>
+                <span id="toggleNew" onclick="togglePassword('newCode')" class="toggle-icon">👁</span>
+            </div>
+            <button type="button" id="btnNew" onclick="sendNewCode()">Suivant</button>
         </form>
         <div id="message"></div>
         <a href="index.html" class="back-link">Retour</a>
